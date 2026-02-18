@@ -119,6 +119,7 @@
 
     section {
       padding: 100px 0;
+      transition: background-color 0.6s ease;
     }
 
     .section-alt {
@@ -299,6 +300,35 @@
       pointer-events: none;
     }
 
+    /* Orbital octopus animation */
+    .orbital-orb {
+      position: fixed;
+      left: calc(5%);
+      top: 100px;
+      width: 80px;
+      height: 80px;
+      font-size: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      pointer-events: none;
+      transform-origin: 42px calc(100% + 800px);
+      transform: rotate(-3deg);
+      filter: drop-shadow(0 4px 20px rgba(91, 123, 106, 0.3));
+      transition: opacity 0.4s ease;
+      will-change: transform, opacity;
+    }
+
+    .orbital-orb-emoji {
+      animation: orbitalFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes orbitalFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
+
     .hero-content {
       max-width: 720px;
       position: relative;
@@ -394,16 +424,19 @@
       display: flex;
       justify-content: center;
       align-items: flex-start;
+      perspective: 1200px;
     }
 
     .phone-wrapper {
       animation: floatPhone 6s ease-in-out infinite;
       filter: drop-shadow(0 40px 80px rgba(0,0,0,0.15));
+      transform: matrix3d(0.938, 0, 0, 0, 0, 0.922, 0.186, 0, 0, -0.174, 0.983, 0, 0, 15.6, 0, 1);
+      transform-style: preserve-3d;
     }
 
     @keyframes floatPhone {
-      0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50% { transform: translateY(-12px) rotate(-2deg); }
+      0%, 100% { transform: matrix3d(0.938, 0, 0, 0, 0, 0.922, 0.186, 0, 0, -0.174, 0.983, 0, 0, 15.6, 0, 1) translateY(0px); }
+      50% { transform: matrix3d(0.938, 0, 0, 0, 0, 0.922, 0.186, 0, 0, -0.174, 0.983, 0, 0, 15.6, 0, 1) translateY(-12px); }
     }
 
     .phone-frame {
@@ -647,10 +680,6 @@
     /* ============================================================
        PERSONAS SECTION (3 cards)
     ============================================================ */
-    .personas-section {
-      background: var(--bg-alt);
-    }
-
     .personas-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -739,7 +768,6 @@
        TESTIMONIAL
     ============================================================ */
     .testimonial-section {
-      background: var(--bg-alt);
       text-align: center;
     }
 
@@ -1182,6 +1210,13 @@
   </header>
 
   <!-- ============================================================
+       ORBITAL ORB (scroll-driven animation)
+  ============================================================ -->
+  <div class="orbital-orb" id="orbitalOrb">
+    <div class="orbital-orb-emoji">🐙</div>
+  </div>
+
+  <!-- ============================================================
        HERO
   ============================================================ -->
   <section class="hero" id="hero">
@@ -1289,7 +1324,7 @@
   <!-- ============================================================
        "BUILT FOR PEOPLE WHO BUILD" — PERSONAS
   ============================================================ -->
-  <section class="personas-section" id="how-it-works">
+  <section class="personas-section section-alt" id="how-it-works">
     <div class="container">
       <div class="section-header section-header--center">
         <div class="section-label fade-up">Who it's for</div>
@@ -1381,7 +1416,7 @@
   <!-- ============================================================
        TESTIMONIAL
   ============================================================ -->
-  <section class="testimonial-section">
+  <section class="testimonial-section section-alt">
     <div class="container">
       <div class="testimonial-inner fade-up">
         <blockquote class="testimonial-quote">
@@ -1560,6 +1595,22 @@
     const nav = document.getElementById('nav');
     window.addEventListener('scroll', () => {
       nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ── ORBITAL ORB (scroll-driven) ────────────────────────────
+    const orbitalOrb = document.getElementById('orbitalOrb');
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      // At scroll 0: rotate -3deg, at scroll 600: rotate -60deg
+      const rotation = -3 - (scrollY / 600) * 57;
+      orbitalOrb.style.transform = `rotate(${rotation}deg)`;
+      
+      // Hide orbital orb after hero section
+      if (scrollY > window.innerHeight * 0.9) {
+        orbitalOrb.style.opacity = '0';
+      } else {
+        orbitalOrb.style.opacity = '1';
+      }
     }, { passive: true });
 
     // ── HERO WORD FADE-IN ──────────────────────────────────────
