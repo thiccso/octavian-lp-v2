@@ -232,13 +232,13 @@
        HERO
     ============================================================ */
     .hero {
-      min-height: 100vh;
+      min-height: 85vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 120px 32px 80px;
+      padding: 120px 32px 40px;
       position: relative;
       overflow: hidden;
     }
@@ -254,33 +254,36 @@
     /* Orbital octopus animation */
     .orbital-orb {
       position: fixed;
-      right: 15%;
-      top: 80px;
+      right: 20%;
+      top: 60px;
       width: 80px;
       height: 80px;
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 50;
+      z-index: 0;
       pointer-events: none;
-      /* pivot point far below the element for a wide, dramatic arc */
-      transform-origin: 40px calc(100% + 1400px);
-      transform: rotate(-4deg);
-      filter: drop-shadow(0 6px 24px rgba(91, 123, 106, 0.45));
-      transition: opacity 0.4s ease;
+      /* pivot far below for slow, wide arc across full page */
+      transform-origin: 40px calc(100% + 2400px);
+      transform: rotate(-2deg);
+      opacity: 0.25;
+      filter: grayscale(0.6) drop-shadow(0 4px 16px rgba(91, 123, 106, 0.15));
+      transition: opacity 0.6s ease;
       will-change: transform, opacity;
     }
 
     .orbital-orb-emoji {
-      font-size: 64px;
+      font-size: 56px;
       display: block;
       line-height: 1;
-      animation: orbitalFloat 4s ease-in-out infinite;
+      /* pencil-sketch feel: slight desaturation + soft edges */
+      filter: contrast(0.7) brightness(1.1);
+      animation: orbitalFloat 6s ease-in-out infinite;
     }
 
     @keyframes orbitalFloat {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-10px) scale(1.06); }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
 
     /* Hero perspective frame (Typa-style) */
@@ -394,11 +397,14 @@
        PHONE MOCKUP SECTION
     ============================================================ */
     .mockup-section {
-      padding: 0 0 120px;
+      padding: 0 0 80px;
+      margin-top: -60px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
       perspective: 1200px;
+      position: relative;
+      z-index: 2;
     }
 
     .phone-wrapper {
@@ -1491,19 +1497,25 @@
       nav.classList.toggle('scrolled', window.scrollY > 40);
     }, { passive: true });
 
-    // ── ORBITAL ORB (scroll-driven) ────────────────────────────
+    // ── ORBITAL ORB (scroll-driven, slow background sweep) ─────
     const orbitalOrb = document.getElementById('orbitalOrb');
+    const getPageHeight = () => document.documentElement.scrollHeight - window.innerHeight;
     window.addEventListener('scroll', () => {
       const scrollY = window.scrollY;
-      // Wide, dramatic arc: at scroll 0 rotate -4deg, sweep to -80deg as user scrolls
-      const rotation = -4 - (scrollY / window.innerHeight) * 76;
+      const ph = getPageHeight();
+      // Slow arc across ENTIRE page scroll: -2deg to -45deg
+      const progress = ph > 0 ? Math.min(scrollY / ph, 1) : 0;
+      const rotation = -2 - progress * 43;
       orbitalOrb.style.transform = `rotate(${rotation}deg)`;
 
-      // Fade out after hero
-      if (scrollY > window.innerHeight * 0.85) {
+      // Gentle fade: visible through 2 viewports, then gone
+      if (scrollY > window.innerHeight * 2) {
         orbitalOrb.style.opacity = '0';
+      } else if (scrollY > window.innerHeight) {
+        const fadeProgress = (scrollY - window.innerHeight) / window.innerHeight;
+        orbitalOrb.style.opacity = String(Math.max(0, 0.25 - fadeProgress * 0.25));
       } else {
-        orbitalOrb.style.opacity = '1';
+        orbitalOrb.style.opacity = '0.25';
       }
     }, { passive: true });
 
