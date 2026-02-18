@@ -109,11 +109,13 @@ function showEl(el, delay) {
       if (el) {
         el.classList.remove('hidden');
         el.style.opacity = '0';
-        el.style.transform = 'translateY(6px)';
+        el.style.transform = 'translateY(8px) translateZ(0)';
+        el.style.willChange = 'opacity, transform';
+        el.style.backfaceVisibility = 'hidden';
         requestAnimationFrame(() => {
-          el.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+          el.style.transition = 'opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
           el.style.opacity = '1';
-          el.style.transform = 'translateY(0)';
+          el.style.transform = 'translateY(0) translateZ(0)';
         });
       }
       resolve();

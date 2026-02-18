@@ -221,7 +221,7 @@
 
     .btn-primary:hover {
       background: var(--accent-hover);
-      transform: scale(1.02);
+      transform: scale(1.02) translateZ(0);
     }
 
     .btn-sm {
@@ -347,7 +347,7 @@
 
     .hero-subtitle {
       font-size: 17px;
-      font-weight: 400;
+      font-weight: 300;
       color: var(--text-muted);
       line-height: 1.7;
       max-width: 520px;
@@ -373,17 +373,19 @@
     .word-fade .word {
       display: inline-block;
       opacity: 0;
-      transform: translateY(12px);
-      animation: wordFadeIn 0.5s ease forwards;
+      transform: translateY(12px) translateZ(0);
+      animation: wordFadeIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      will-change: opacity, transform;
+      backface-visibility: hidden;
     }
 
     @keyframes wordFadeIn {
-      to { opacity: 1; transform: translateY(0); }
+      to { opacity: 1; transform: translateY(0) translateZ(0); }
     }
 
     @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(20px) translateZ(0); }
+      to { opacity: 1; transform: translateY(0) translateZ(0); }
     }
 
     /* ============================================================
@@ -399,15 +401,17 @@
     .phone-wrapper {
       animation: floatPhone 6s ease-in-out infinite;
       filter: drop-shadow(0 40px 80px rgba(0,0,0,0.15));
+      will-change: transform;
+      backface-visibility: hidden;
     }
 
     @keyframes floatPhone {
-      0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50% { transform: translateY(-12px) rotate(-2deg); }
+      0%, 100% { transform: translateY(0px) rotate(-2deg) translateZ(0); }
+      50% { transform: translateY(-12px) rotate(-2deg) translateZ(0); }
     }
 
     .phone-frame {
-      width: 300px;
+      width: 340px;
       background: var(--phone-bg);
       border-radius: 40px;
       border: 2px solid var(--phone-border);
@@ -662,12 +666,14 @@
       border: 1px solid var(--border-card);
       border-radius: 12px;
       padding: 32px 28px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
       box-shadow: var(--shadow-card);
+      will-change: transform;
+      backface-visibility: hidden;
     }
 
     .persona-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-4px) translateZ(0);
       box-shadow: var(--shadow-card-hover);
     }
 
@@ -706,12 +712,14 @@
       border: 1px solid var(--border-card);
       border-radius: 12px;
       padding: 28px 24px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
       box-shadow: var(--shadow-card);
+      will-change: transform;
+      backface-visibility: hidden;
     }
 
     .feature-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-4px) translateZ(0);
       box-shadow: var(--shadow-card-hover);
     }
 
@@ -806,7 +814,7 @@
 
     .integration-pill:hover {
       border-color: var(--accent);
-      transform: translateY(-2px);
+      transform: translateY(-2px) translateZ(0);
     }
 
     .integration-pill-icon {
@@ -1030,24 +1038,26 @@
     }
 
     /* ============================================================
-       SCROLL ANIMATION — fade-in-up
+       SCROLL ANIMATION — fade-in-up (GPU-accelerated)
     ============================================================ */
     .fade-up {
       opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      transform: translateY(24px) translateZ(0);
+      transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: opacity, transform;
+      backface-visibility: hidden;
     }
 
     .fade-up.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) translateZ(0);
     }
 
-    .fade-up[data-delay="1"] { transition-delay: 0.1s; }
-    .fade-up[data-delay="2"] { transition-delay: 0.2s; }
-    .fade-up[data-delay="3"] { transition-delay: 0.3s; }
-    .fade-up[data-delay="4"] { transition-delay: 0.4s; }
-    .fade-up[data-delay="5"] { transition-delay: 0.5s; }
+    .fade-up[data-delay="1"] { transition-delay: 0.05s; }
+    .fade-up[data-delay="2"] { transition-delay: 0.1s; }
+    .fade-up[data-delay="3"] { transition-delay: 0.15s; }
+    .fade-up[data-delay="4"] { transition-delay: 0.2s; }
+    .fade-up[data-delay="5"] { transition-delay: 0.25s; }
 
     /* ============================================================
        RESPONSIVE
@@ -1160,22 +1170,6 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5"/>
-            <line x1="12" y1="1" x2="12" y2="3"/>
-            <line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1" y1="12" x2="3" y2="12"/>
-            <line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-          </svg>
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-        </button>
         <a href="#early-access" class="btn btn-primary btn-sm">Get Early Access</a>
       </div>
     </div>
@@ -1484,29 +1478,21 @@
           <a href="mailto:hello@octavian.ai">Contact</a>
         </nav>
 
-        <!-- Right: social + theme -->
-        <div style="display: flex; align-items: center; gap: 16px;">
-          <div class="footer-social">
-            <!-- X / Twitter -->
-            <a href="#" class="footer-social-link" aria-label="X (Twitter)">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.845L1.254 2.25H8.08l4.263 5.632L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
-              </svg>
-            </a>
-            <!-- LinkedIn -->
-            <a href="#" class="footer-social-link" aria-label="LinkedIn">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
-                <circle cx="4" cy="4" r="2"/>
-              </svg>
-            </a>
-          </div>
-
-          <!-- Theme pills -->
-          <div class="theme-pills">
-            <button class="theme-pill" id="lightPill" data-theme="light" onclick="setTheme('light')">Light</button>
-            <button class="theme-pill" id="darkPill" data-theme="dark" onclick="setTheme('dark')">Dark</button>
-          </div>
+        <!-- Right: social -->
+        <div class="footer-social">
+          <!-- X / Twitter -->
+          <a href="#" class="footer-social-link" aria-label="X (Twitter)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.845L1.254 2.25H8.08l4.263 5.632L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
+            </svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="#" class="footer-social-link" aria-label="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
         </div>
       </div>
 
@@ -1524,42 +1510,17 @@
        JAVASCRIPT
   ============================================================ -->
   <script>
-    // ── THEME ──────────────────────────────────────────────────
-    function setTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('octavian-theme', theme);
-      updateThemePills(theme);
-    }
-
-    function updateThemePills(theme) {
-      document.querySelectorAll('.theme-pill').forEach(p => {
-        p.classList.toggle('active', p.dataset.theme === theme);
-      });
-    }
-
-    // Init from localStorage or system preference
-    (function() {
-      const saved = localStorage.getItem('octavian-theme');
-      if (saved) {
-        document.documentElement.setAttribute('data-theme', saved);
-        updateThemePills(saved);
-      } else {
-        const sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', sys);
-        updateThemePills(sys);
-      }
-    })();
-
-    // Nav toggle button
-    document.getElementById('themeToggle').addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      setTheme(current === 'dark' ? 'light' : 'dark');
-    });
-
-    // ── NAV SCROLL ─────────────────────────────────────────────
+    // ── NAV SCROLL (RAF-throttled) ──────────────────────────────
     const nav = document.getElementById('nav');
+    let navTicking = false;
     window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 40);
+      if (!navTicking) {
+        requestAnimationFrame(() => {
+          nav.classList.toggle('scrolled', window.scrollY > 40);
+          navTicking = false;
+        });
+        navTicking = true;
+      }
     }, { passive: true });
 
     // ── HERO WORD FADE-IN ──────────────────────────────────────
