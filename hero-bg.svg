@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <defs>
+    <radialGradient id="glow1" cx="20%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#00D4AA" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#00D4AA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="80%" cy="70%" r="50%">
+      <stop offset="0%" stop-color="#00D4AA" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#00D4AA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow3" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#0D6EFD" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#0D6EFD" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="1440" height="900" fill="#0A0F1C"/>
+  <!-- Glow overlays -->
+  <rect width="1440" height="900" fill="url(#glow1)"/>
+  <rect width="1440" height="900" fill="url(#glow2)"/>
+  <rect width="1440" height="900" fill="url(#glow3)"/>
+  <!-- Grid lines -->
+  <g stroke="#FFFFFF" stroke-opacity="0.025" stroke-width="0.5">
+    <line x1="0" y1="0" x2="0" y2="900"/>
+    <line x1="120" y1="0" x2="120" y2="900"/>
+    <line x1="240" y1="0" x2="240" y2="900"/>
+    <line x1="360" y1="0" x2="360" y2="900"/>
+    <line x1="480" y1="0" x2="480" y2="900"/>
+    <line x1="600" y1="0" x2="600" y2="900"/>
+    <line x1="720" y1="0" x2="720" y2="900"/>
+    <line x1="840" y1="0" x2="840" y2="900"/>
+    <line x1="960" y1="0" x2="960" y2="900"/>
+    <line x1="1080" y1="0" x2="1080" y2="900"/>
+    <line x1="1200" y1="0" x2="1200" y2="900"/>
+    <line x1="1320" y1="0" x2="1320" y2="900"/>
+    <line x1="1440" y1="0" x2="1440" y2="900"/>
+    <line x1="0" y1="0" x2="1440" y2="0"/>
+    <line x1="0" y1="120" x2="1440" y2="120"/>
+    <line x1="0" y1="240" x2="1440" y2="240"/>
+    <line x1="0" y1="360" x2="1440" y2="360"/>
+    <line x1="0" y1="480" x2="1440" y2="480"/>
+    <line x1="0" y1="600" x2="1440" y2="600"/>
+    <line x1="0" y1="720" x2="1440" y2="720"/>
+    <line x1="0" y1="840" x2="1440" y2="840"/>
+  </g>
+  <!-- Constellation nodes -->
+  <g fill="#00D4AA" fill-opacity="0.4">
+    <circle cx="200" cy="180" r="1.5"/>
+    <circle cx="380" cy="120" r="1"/>
+    <circle cx="550" cy="240" r="2"/>
+    <circle cx="700" cy="150" r="1.5"/>
+    <circle cx="900" cy="200" r="1"/>
+    <circle cx="1100" cy="140" r="2"/>
+    <circle cx="1280" cy="260" r="1.5"/>
+    <circle cx="300" cy="400" r="1"/>
+    <circle cx="460" cy="350" r="1.5"/>
+    <circle cx="650" cy="420" r="1"/>
+    <circle cx="820" cy="380" r="2"/>
+    <circle cx="1050" cy="440" r="1.5"/>
+    <circle cx="1200" cy="380" r="1"/>
+    <circle cx="150" cy="600" r="1.5"/>
+    <circle cx="340" cy="560" r="1"/>
+    <circle cx="500" cy="640" r="2"/>
+    <circle cx="750" cy="580" r="1.5"/>
+    <circle cx="950" cy="620" r="1"/>
+    <circle cx="1150" cy="560" r="1.5"/>
+    <circle cx="1380" cy="600" r="1"/>
+  </g>
+  <!-- Constellation lines -->
+  <g stroke="#00D4AA" stroke-opacity="0.12" stroke-width="0.5">
+    <line x1="200" y1="180" x2="380" y2="120"/>
+    <line x1="380" y1="120" x2="550" y2="240"/>
+    <line x1="550" y1="240" x2="700" y2="150"/>
+    <line x1="700" y1="150" x2="900" y2="200"/>
+    <line x1="900" y1="200" x2="1100" y2="140"/>
+    <line x1="1100" y1="140" x2="1280" y2="260"/>
+    <line x1="200" y1="180" x2="300" y2="400"/>
+    <line x1="550" y1="240" x2="460" y2="350"/>
+    <line x1="700" y1="150" x2="650" y2="420"/>
+    <line x1="900" y1="200" x2="820" y2="380"/>
+    <line x1="1100" y1="140" x2="1050" y2="440"/>
+    <line x1="1280" y1="260" x2="1200" y2="380"/>
+    <line x1="300" y1="400" x2="460" y2="350"/>
+    <line x1="460" y1="350" x2="650" y2="420"/>
+    <line x1="650" y1="420" x2="820" y2="380"/>
+    <line x1="820" y1="380" x2="1050" y2="440"/>
+    <line x1="1050" y1="440" x2="1200" y2="380"/>
+    <line x1="150" y1="600" x2="340" y2="560"/>
+    <line x1="340" y1="560" x2="500" y2="640"/>
+    <line x1="500" y1="640" x2="750" y2="580"/>
+    <line x1="750" y1="580" x2="950" y2="620"/>
+    <line x1="950" y1="620" x2="1150" y2="560"/>
+    <line x1="1150" y1="560" x2="1380" y2="600"/>
+    <line x1="300" y1="400" x2="150" y2="600"/>
+    <line x1="460" y1="350" x2="340" y2="560"/>
+    <line x1="650" y1="420" x2="500" y2="640"/>
+    <line x1="820" y1="380" x2="750" y2="580"/>
+    <line x1="1050" y1="440" x2="950" y2="620"/>
+    <line x1="1200" y1="380" x2="1150" y2="560"/>
+  </g>
+</svg>
