@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,26 +43,7 @@
       color-scheme: light;
     }
 
-    [data-theme="dark"] {
-      --bg: #1A1A1A;
-      --bg-alt: #222222;
-      --bg-card: #2A2A2A;
-      --text: #E8E2D8;
-      --text-muted: #9C9590;
-      --text-subtle: #6B6560;
-      --border: rgba(232, 226, 216, 0.1);
-      --border-card: rgba(232, 226, 216, 0.08);
-      --accent: #5B7B6A;
-      --accent-hover: #6B8B7A;
-      --cta-text: #FAF8F5;
-      --nav-bg: rgba(26, 26, 26, 0.0);
-      --nav-bg-scroll: rgba(26, 26, 26, 0.90);
-      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.3);
-      --shadow-card-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
-      --phone-bg: #0D0D1A;
-      --phone-border: rgba(255,255,255,0.12);
-      color-scheme: dark;
-    }
+    /* Light mode only — dark mode removed */
 
     /* ============================================================
        BASE RESET & TYPOGRAPHY
@@ -248,36 +229,6 @@
     }
 
     /* ============================================================
-       THEME TOGGLE
-    ============================================================ */
-    .theme-toggle {
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 7px;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    .theme-toggle:hover {
-      border-color: var(--text);
-      color: var(--text);
-    }
-
-    .theme-toggle svg {
-      display: block;
-    }
-
-    [data-theme="light"] .icon-moon { display: block; }
-    [data-theme="light"] .icon-sun { display: none; }
-    [data-theme="dark"] .icon-moon { display: none; }
-    [data-theme="dark"] .icon-sun { display: block; }
-
-    /* ============================================================
        HERO
     ============================================================ */
     .hero {
@@ -303,30 +254,53 @@
     /* Orbital octopus animation */
     .orbital-orb {
       position: fixed;
-      left: calc(5%);
-      top: 100px;
+      right: 15%;
+      top: 80px;
       width: 80px;
       height: 80px;
-      font-size: 60px;
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 50;
       pointer-events: none;
-      transform-origin: 42px calc(100% + 800px);
-      transform: rotate(-3deg);
-      filter: drop-shadow(0 4px 20px rgba(91, 123, 106, 0.3));
+      /* pivot point far below the element for a wide, dramatic arc */
+      transform-origin: 40px calc(100% + 1400px);
+      transform: rotate(-4deg);
+      filter: drop-shadow(0 6px 24px rgba(91, 123, 106, 0.45));
       transition: opacity 0.4s ease;
       will-change: transform, opacity;
     }
 
     .orbital-orb-emoji {
+      font-size: 64px;
+      display: block;
+      line-height: 1;
       animation: orbitalFloat 4s ease-in-out infinite;
     }
 
     @keyframes orbitalFloat {
       0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-8px) scale(1.05); }
+      50% { transform: translateY(-10px) scale(1.06); }
+    }
+
+    /* Hero perspective frame (Typa-style) */
+    .hero-frame {
+      perspective: 1200px;
+      perspective-origin: center center;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-frame-inner {
+      transform: rotateX(2deg);
+      transform-style: preserve-3d;
+      transition: transform 0.1s ease;
+      width: 100%;
+      display: flex;
+      justify-content: center;
     }
 
     .hero-content {
@@ -440,7 +414,7 @@
     }
 
     .phone-frame {
-      width: 300px;
+      width: 380px;
       background: var(--phone-bg);
       border-radius: 40px;
       border: 2px solid var(--phone-border);
@@ -1023,40 +997,6 @@
 
     .footer-legal a:hover { color: var(--text); }
 
-    .footer-theme-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .footer-theme-label {
-      font-size: 12px;
-      color: var(--text-subtle);
-    }
-
-    .theme-pills {
-      display: flex;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .theme-pill {
-      font-family: 'Inter', sans-serif;
-      font-size: 12px;
-      padding: 5px 10px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: var(--text-subtle);
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .theme-pill.active {
-      background: var(--accent);
-      color: white;
-    }
-
     /* ============================================================
        SCROLL ANIMATION — fade-in-up
     ============================================================ */
@@ -1126,7 +1066,13 @@
       }
 
       .phone-frame {
-        width: 260px;
+        width: 280px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .phone-frame {
+        width: 320px;
       }
     }
 
@@ -1188,22 +1134,6 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5"/>
-            <line x1="12" y1="1" x2="12" y2="3"/>
-            <line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1" y1="12" x2="3" y2="12"/>
-            <line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-          </svg>
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-        </button>
         <a href="#early-access" class="btn btn-primary btn-sm">Get Early Access</a>
       </div>
     </div>
@@ -1213,38 +1143,42 @@
        ORBITAL ORB (scroll-driven animation)
   ============================================================ -->
   <div class="orbital-orb" id="orbitalOrb">
-    <div class="orbital-orb-emoji">🐙</div>
+    <span class="orbital-orb-emoji">🐙</span>
   </div>
 
   <!-- ============================================================
        HERO
   ============================================================ -->
   <section class="hero" id="hero">
-    <div class="hero-content">
+    <div class="hero-frame">
+      <div class="hero-frame-inner" id="heroFrameInner">
+        <div class="hero-content">
 
-      <div class="hero-eyebrow">
-        <span class="hero-eyebrow-dot"></span>
-        Built by founders, for founders
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Built by founders, for founders
+          </div>
+
+          <h1 class="hero-h1 word-fade" id="heroHeadline">
+            Your unfair advantage.<br />
+            <em>In your pocket.</em>
+          </h1>
+
+          <p class="hero-subtitle" style="opacity:0; animation: fadeInUp 0.6s ease forwards 0.8s;">
+            An AI copilot that knows your business, your stack, and your style.
+            Always on WhatsApp. Always sharp.
+          </p>
+
+          <div class="hero-cta-group" style="opacity:0; animation: fadeInUp 0.6s ease forwards 1s;">
+            <a href="#early-access" class="btn btn-primary btn-lg">Get Early Access</a>
+          </div>
+
+          <p class="hero-social-proof" style="opacity:0; animation: fadeInUp 0.6s ease forwards 1.2s;">
+            No dashboard. No new app. Just WhatsApp.
+          </p>
+
+        </div>
       </div>
-
-      <h1 class="hero-h1 word-fade" id="heroHeadline">
-        Your unfair advantage.<br />
-        <em>In your pocket.</em>
-      </h1>
-
-      <p class="hero-subtitle" style="opacity:0; animation: fadeInUp 0.6s ease forwards 0.8s;">
-        An AI copilot that knows your business, your stack, and your style.
-        Always on WhatsApp. Always sharp.
-      </p>
-
-      <div class="hero-cta-group" style="opacity:0; animation: fadeInUp 0.6s ease forwards 1s;">
-        <a href="#early-access" class="btn btn-primary btn-lg">Get Early Access</a>
-      </div>
-
-      <p class="hero-social-proof" style="opacity:0; animation: fadeInUp 0.6s ease forwards 1.2s;">
-        No dashboard. No new app. Just WhatsApp.
-      </p>
-
     </div>
   </section>
 
@@ -1519,29 +1453,21 @@
           <a href="mailto:hello@octavian.ai">Contact</a>
         </nav>
 
-        <!-- Right: social + theme -->
-        <div style="display: flex; align-items: center; gap: 16px;">
-          <div class="footer-social">
-            <!-- X / Twitter -->
-            <a href="#" class="footer-social-link" aria-label="X (Twitter)">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.845L1.254 2.25H8.08l4.263 5.632L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
-              </svg>
-            </a>
-            <!-- LinkedIn -->
-            <a href="#" class="footer-social-link" aria-label="LinkedIn">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
-                <circle cx="4" cy="4" r="2"/>
-              </svg>
-            </a>
-          </div>
-
-          <!-- Theme pills -->
-          <div class="theme-pills">
-            <button class="theme-pill" id="lightPill" data-theme="light" onclick="setTheme('light')">Light</button>
-            <button class="theme-pill" id="darkPill" data-theme="dark" onclick="setTheme('dark')">Dark</button>
-          </div>
+        <!-- Right: social -->
+        <div class="footer-social">
+          <!-- X / Twitter -->
+          <a href="#" class="footer-social-link" aria-label="X (Twitter)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.845L1.254 2.25H8.08l4.263 5.632L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
+            </svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="#" class="footer-social-link" aria-label="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
         </div>
       </div>
 
@@ -1559,38 +1485,6 @@
        JAVASCRIPT
   ============================================================ -->
   <script>
-    // ── THEME ──────────────────────────────────────────────────
-    function setTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('octavian-theme', theme);
-      updateThemePills(theme);
-    }
-
-    function updateThemePills(theme) {
-      document.querySelectorAll('.theme-pill').forEach(p => {
-        p.classList.toggle('active', p.dataset.theme === theme);
-      });
-    }
-
-    // Init from localStorage or system preference
-    (function() {
-      const saved = localStorage.getItem('octavian-theme');
-      if (saved) {
-        document.documentElement.setAttribute('data-theme', saved);
-        updateThemePills(saved);
-      } else {
-        const sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', sys);
-        updateThemePills(sys);
-      }
-    })();
-
-    // Nav toggle button
-    document.getElementById('themeToggle').addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      setTheme(current === 'dark' ? 'light' : 'dark');
-    });
-
     // ── NAV SCROLL ─────────────────────────────────────────────
     const nav = document.getElementById('nav');
     window.addEventListener('scroll', () => {
@@ -1601,16 +1495,26 @@
     const orbitalOrb = document.getElementById('orbitalOrb');
     window.addEventListener('scroll', () => {
       const scrollY = window.scrollY;
-      // At scroll 0: rotate -3deg, at scroll 600: rotate -60deg
-      const rotation = -3 - (scrollY / 600) * 57;
+      // Wide, dramatic arc: at scroll 0 rotate -4deg, sweep to -80deg as user scrolls
+      const rotation = -4 - (scrollY / window.innerHeight) * 76;
       orbitalOrb.style.transform = `rotate(${rotation}deg)`;
-      
-      // Hide orbital orb after hero section
-      if (scrollY > window.innerHeight * 0.9) {
+
+      // Fade out after hero
+      if (scrollY > window.innerHeight * 0.85) {
         orbitalOrb.style.opacity = '0';
       } else {
         orbitalOrb.style.opacity = '1';
       }
+    }, { passive: true });
+
+    // ── HERO PERSPECTIVE FRAME (scroll-driven) ─────────────────
+    const heroFrameInner = document.getElementById('heroFrameInner');
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const maxScroll = window.innerHeight;
+      const progress = Math.min(scrollY / maxScroll, 1);
+      const rotateX = 2 + progress * 8; // 2deg → 10deg
+      heroFrameInner.style.transform = `rotateX(${rotateX}deg) scale(${1 - progress * 0.05})`;
     }, { passive: true });
 
     // ── HERO WORD FADE-IN ──────────────────────────────────────
