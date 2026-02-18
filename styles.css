@@ -55,30 +55,33 @@ body {
 /* ---- UTILITY ---- */
 .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 .mt-16 { margin-top: 64px; }
-.section { padding: 96px 0; }
+.section { padding: 120px 0; }
 .desktop-only { display: none; }
 @media (min-width: 768px) { .desktop-only { display: block; } }
 
-/* ---- ANIMATIONS ---- */
+/* ---- ANIMATIONS (GPU-accelerated, smooth) ---- */
 .fade-in, .fade-up {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(20px) translateZ(0);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   transition-delay: var(--delay, var(--card-delay, 0s));
+  will-change: opacity, transform;
+  backface-visibility: hidden;
 }
 .fade-in.visible, .fade-up.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) translateZ(0);
 }
 /* Hero fade-ins start immediately */
 .hero .fade-in {
-  animation: fadeInUp 0.7s ease forwards;
+  animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
   animation-delay: var(--delay, 0s);
   opacity: 0;
+  backface-visibility: hidden;
 }
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(24px) translateZ(0); }
+  to   { opacity: 1; transform: translateY(0) translateZ(0); }
 }
 
 /* ============================================================
@@ -301,26 +304,28 @@ body {
   margin: 0 auto;
 }
 .product-ui-frame {
-  transform: rotateX(12deg) scale(0.92);
+  transform: rotateX(12deg) scale(0.92) translateZ(0);
   transform-origin: top center;
-  transition: transform 0.6s ease;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   border-radius: 24px;
   overflow: hidden;
+  will-change: transform;
+  backface-visibility: hidden;
   box-shadow:
     0 40px 80px rgba(0,0,0,0.6),
     0 0 0 1px var(--border-card),
     0 0 80px rgba(0,212,170,0.08);
 }
 .product-ui-frame:hover {
-  transform: rotateX(0deg) scale(0.96);
+  transform: rotateX(0deg) scale(0.96) translateZ(0);
 }
 @media (min-width: 768px) {
   .product-ui-wrapper { max-width: 420px; }
   .product-ui-frame {
-    transform: rotateX(14deg) scale(0.88);
+    transform: rotateX(14deg) scale(0.88) translateZ(0);
   }
   .product-ui-frame:hover {
-    transform: rotateX(2deg) scale(0.94);
+    transform: rotateX(2deg) scale(0.94) translateZ(0);
   }
 }
 
@@ -642,7 +647,7 @@ body {
 .features-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 28px;
 }
 @media (min-width: 768px) {
   .features-grid {
@@ -657,13 +662,16 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
   border-radius: 20px;
-  padding: 36px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  padding: 40px;
+  transition: border-color 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   overflow: hidden;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 .feature-card:hover {
   border-color: rgba(0,212,170,0.25);
   box-shadow: 0 8px 32px var(--accent-glow);
+  transform: translateY(-3px) translateZ(0);
 }
 .feature-card-mono {
   font-family: 'SF Mono', 'Fira Code', monospace;

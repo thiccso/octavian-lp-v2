@@ -51,33 +51,47 @@ const observer = new IntersectionObserver((entries) => {
 
 fadeEls.forEach(el => observer.observe(el));
 
-/* ---- PRODUCT FRAME 3D PARALLAX ---- */
+/* ---- PRODUCT FRAME 3D PARALLAX (RAF-throttled for smoothness) ---- */
 const productFrame = document.getElementById('productFrame');
+let parallaxTicking = false;
 
 function handleProductParallax() {
   if (!productFrame) return;
-  const scrollY = window.scrollY;
-  const section  = productFrame.closest('.product-ui-section');
+  const section = productFrame.closest('.product-ui-section');
   if (!section) return;
   const rect = section.getBoundingClientRect();
   const progress = Math.max(0, Math.min(1, 1 - (rect.top / window.innerHeight)));
-  // Interpolate from initial tilt to flat
   const rotateX = 14 - (progress * 16);
-  const scale   = 0.88 + (progress * 0.1);
-  productFrame.style.transform = `rotateX(${rotateX}deg) scale(${scale})`;
+  const scale = 0.88 + (progress * 0.1);
+  productFrame.style.transform = `rotateX(${rotateX}deg) scale(${scale}) translateZ(0)`;
+  parallaxTicking = false;
 }
 
-window.addEventListener('scroll', handleProductParallax, { passive: true });
-handleProductParallax(); // initial call
-
-/* ---- NAV SCROLL SHADOW ---- */
-const nav = document.getElementById('nav');
-
 window.addEventListener('scroll', () => {
+  if (!parallaxTicking) {
+    requestAnimationFrame(handleProductParallax);
+    parallaxTicking = true;
+  }
+}, { passive: true });
+handleProductParallax();
+
+/* ---- NAV SCROLL SHADOW (RAF-throttled) ---- */
+const nav = document.getElementById('nav');
+let navTicking = false;
+
+function handleNavShadow() {
   if (window.scrollY > 20) {
     nav.style.boxShadow = '0 4px 24px rgba(0,0,0,0.3)';
   } else {
     nav.style.boxShadow = 'none';
+  }
+  navTicking = false;
+}
+
+window.addEventListener('scroll', () => {
+  if (!navTicking) {
+    requestAnimationFrame(handleNavShadow);
+    navTicking = true;
   }
 }, { passive: true });
 
@@ -201,12 +215,14 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
-/* ---- INTEGRATION ICONS scale on hover (Typa-style) ---- */
+/* ---- INTEGRATION ICONS scale on hover (Typa-style, GPU) ---- */
 document.querySelectorAll('.integration-item').forEach(item => {
+  item.style.transition = 'transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+  item.style.willChange = 'transform';
   item.addEventListener('mouseenter', () => {
-    item.style.transform = 'scale(1.08) translateY(-2px)';
+    item.style.transform = 'scale(1.08) translateY(-2px) translateZ(0)';
   });
   item.addEventListener('mouseleave', () => {
-    item.style.transform = 'scale(1) translateY(0)';
+    item.style.transform = 'scale(1) translateY(0) translateZ(0)';
   });
 });
