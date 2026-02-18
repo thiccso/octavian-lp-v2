@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Octavian.ai — Your unfair advantage. In your pocket.</title>
+  <meta name="description" content="An AI copilot that knows your business, your stack, and your style. Always on WhatsApp. Always sharp." />
+  <meta property="og:title" content="Octavian.ai — Your unfair advantage. In your pocket." />
+  <meta property="og:description" content="An AI copilot that knows your business, your stack, and your style. Always on WhatsApp. Always sharp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://octavian.ai" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Octavian.ai — Your unfair advantage. In your pocket." />
+  <meta name="twitter:description" content="An AI copilot that knows your business, your stack, and your style. Always on WhatsApp. Always sharp." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — THEMING
+    ============================================================ */
+    :root {
+      /* Light mode defaults */
+      --bg: #F5F2ED;
+      --bg-alt: #E8E2D8;
+      --bg-card: #FAF8F5;
+      --text: #1A1A1A;
+      --text-muted: #6B6560;
+      --text-subtle: #9C9590;
+      --border: rgba(26, 26, 26, 0.1);
+      --border-card: rgba(26, 26, 26, 0.08);
+      --accent: #5B7B6A;
+      --accent-hover: #4A6A59;
+      --cta-text: #FAF8F5;
+      --nav-bg: rgba(245, 242, 237, 0.0);
+      --nav-bg-scroll: rgba(245, 242, 237, 0.85);
+      --shadow-card: 0 2px 12px rgba(26, 26, 26, 0.06);
+      --shadow-card-hover: 0 8px 32px rgba(26, 26, 26, 0.12);
+      --phone-bg: #1A1A2E;
+      --phone-border: rgba(255,255,255,0.1);
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1A1A1A;
+      --bg-alt: #222222;
+      --bg-card: #2A2A2A;
+      --text: #E8E2D8;
+      --text-muted: #9C9590;
+      --text-subtle: #6B6560;
+      --border: rgba(232, 226, 216, 0.1);
+      --border-card: rgba(232, 226, 216, 0.08);
+      --accent: #5B7B6A;
+      --accent-hover: #6B8B7A;
+      --cta-text: #FAF8F5;
+      --nav-bg: rgba(26, 26, 26, 0.0);
+      --nav-bg-scroll: rgba(26, 26, 26, 0.90);
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.3);
+      --shadow-card-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+      --phone-bg: #0D0D1A;
+      --phone-border: rgba(255,255,255,0.12);
+      color-scheme: dark;
+    }
+
+    /* ============================================================
+       BASE RESET & TYPOGRAPHY
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img { max-width: 100%; }
+
+    /* ============================================================
+       LAYOUT
+    ============================================================ */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .container--narrow {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-alt {
+      background-color: var(--bg-alt);
+    }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav.scrolled {
+      background: var(--nav-bg-scroll);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-logo-octopus {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--cta-text);
+      padding: 10px 20px;
+      border-radius: 3px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: scale(1.02);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+
+    .btn-lg {
+      padding: 14px 28px;
+      font-size: 15px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 3px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text);
+    }
+
+    /* ============================================================
+       THEME TOGGLE
+    ============================================================ */
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 7px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .theme-toggle svg {
+      display: block;
+    }
+
+    [data-theme="light"] .icon-moon { display: block; }
+    [data-theme="light"] .icon-sun { display: none; }
+    [data-theme="dark"] .icon-moon { display: none; }
+    [data-theme="dark"] .icon-sun { display: block; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 32px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(91, 123, 106, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeInUp 0.6s ease forwards 0.1s;
+    }
+
+    .hero-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-h1 {
+      font-size: clamp(44px, 6vw, 68px);
+      font-weight: 400;
+      letter-spacing: -1.5px;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 0 auto 40px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .hero-social-proof {
+      font-size: 13px;
+      color: var(--text-subtle);
+      letter-spacing: 0.01em;
+    }
+
+    /* Word-by-word fade-in */
+    .word-fade .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: wordFadeIn 0.5s ease forwards;
+    }
+
+    @keyframes wordFadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       PHONE MOCKUP SECTION
+    ============================================================ */
+    .mockup-section {
+      padding: 0 0 120px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .phone-wrapper {
+      animation: floatPhone 6s ease-in-out infinite;
+      filter: drop-shadow(0 40px 80px rgba(0,0,0,0.15));
+    }
+
+    @keyframes floatPhone {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(-2deg); }
+    }
+
+    .phone-frame {
+      width: 300px;
+      background: var(--phone-bg);
+      border-radius: 40px;
+      border: 2px solid var(--phone-border);
+      overflow: hidden;
+      position: relative;
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.05),
+        0 0 0 8px rgba(0,0,0,0.15);
+    }
+
+    /* Notch */
+    .phone-notch {
+      height: 28px;
+      background: var(--phone-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .phone-notch-bar {
+      width: 80px;
+      height: 6px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 3px;
+    }
+
+    /* WhatsApp chat inside phone */
+    .wa-chat {
+      background: #0D1117;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wa-chat-header {
+      background: #1C2633;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .wa-avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5B7B6A, #3D5A4A);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      color: #FAF8F5;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .wa-contact-info {
+      flex: 1;
+    }
+
+    .wa-contact-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #E8E2D8;
+      line-height: 1.2;
+    }
+
+    .wa-contact-status {
+      font-size: 11px;
+      color: #5B7B6A;
+    }
+
+    .wa-chat-msgs {
+      flex: 1;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #111820;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(91,123,106,0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(91,123,106,0.03) 0%, transparent 50%);
+    }
+
+    .wa-bubble {
+      max-width: 80%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #E8E2D8;
+      position: relative;
+    }
+
+    .wa-bubble-user {
+      background: #005C4B;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .wa-bubble-bot {
+      background: #1F2C34;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .wa-bubble-meta {
+      font-size: 10px;
+      color: rgba(255,255,255,0.35);
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .wa-bot-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .wa-typing-indicator {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      padding: 9px 12px;
+    }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      animation: typingBounce 1.2s infinite;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    .wa-input-row {
+      background: #1C2633;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .wa-input-box {
+      flex: 1;
+      background: #2A3441;
+      border-radius: 20px;
+      padding: 7px 12px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .wa-send-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-home-bar {
+      height: 24px;
+      background: var(--phone-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-home-bar-line {
+      width: 100px;
+      height: 4px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 2px;
+    }
+
+    /* ============================================================
+       SECTION LABELS & TITLES
+    ============================================================ */
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .section-h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 400;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .section-h2 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 540px;
+    }
+
+    .section-header {
+      margin-bottom: 64px;
+    }
+
+    .section-header--center {
+      text-align: center;
+    }
+
+    .section-header--center .section-subtitle {
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+       PERSONAS SECTION (3 cards)
+    ============================================================ */
+    .personas-section {
+      background: var(--bg-alt);
+    }
+
+    .personas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .persona-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 32px 28px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: var(--shadow-card);
+    }
+
+    .persona-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .persona-icon {
+      font-size: 28px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .persona-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .persona-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       FEATURES SECTION (3x2 grid)
+    ============================================================ */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 28px 24px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: var(--shadow-card);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .feature-emoji {
+      font-size: 24px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .feature-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .feature-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       TESTIMONIAL
+    ============================================================ */
+    .testimonial-section {
+      background: var(--bg-alt);
+      text-align: center;
+    }
+
+    .testimonial-inner {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .testimonial-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 3vw, 32px);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 32px;
+      letter-spacing: -0.3px;
+    }
+
+    .testimonial-attribution {
+      font-size: 14px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .testimonial-dash {
+      width: 20px;
+      height: 1px;
+      background: var(--text-subtle);
+    }
+
+    .testimonial-name {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* ============================================================
+       INTEGRATIONS
+    ============================================================ */
+    .integrations-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .integration-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 100px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .integration-pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .integration-pill-icon {
+      font-size: 16px;
+    }
+
+    /* ============================================================
+       FOOTER CTA SECTION
+    ============================================================ */
+    .footer-cta-section {
+      background: var(--text);
+      padding: 120px 0;
+      text-align: center;
+    }
+
+    .footer-cta-section .section-label {
+      color: var(--accent);
+    }
+
+    .footer-cta-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 4.5vw, 52px);
+      font-weight: 400;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      color: var(--bg);
+      margin-bottom: 16px;
+    }
+
+    .footer-cta-subtitle {
+      font-size: 16px;
+      color: rgba(232, 226, 216, 0.65);
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .cta-form {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cta-email-input {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 3px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      color: var(--bg);
+      width: 300px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .cta-email-input::placeholder {
+      color: rgba(232, 226, 216, 0.4);
+    }
+
+    .cta-email-input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-cta-white {
+      background: var(--accent);
+      color: var(--cta-text);
+      padding: 14px 28px;
+      border-radius: 3px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, transform 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-cta-white:hover {
+      background: var(--accent-hover);
+      transform: scale(1.02);
+    }
+
+    .cta-note {
+      margin-top: 20px;
+      font-size: 13px;
+      color: rgba(232, 226, 216, 0.4);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      color: var(--text-subtle);
+      margin-top: 4px;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-nav a {
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-nav a:hover { color: var(--text); }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .footer-social-link {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .footer-social-link:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: var(--text-subtle);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-legal a {
+      font-size: 13px;
+      color: var(--text-subtle);
+      transition: color 0.2s;
+    }
+
+    .footer-legal a:hover { color: var(--text); }
+
+    .footer-theme-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-theme-label {
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+
+    .theme-pills {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .theme-pill {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      padding: 5px 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-subtle);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .theme-pill.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* ============================================================
+       SCROLL ANIMATION — fade-in-up
+    ============================================================ */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up[data-delay="1"] { transition-delay: 0.1s; }
+    .fade-up[data-delay="2"] { transition-delay: 0.2s; }
+    .fade-up[data-delay="3"] { transition-delay: 0.3s; }
+    .fade-up[data-delay="4"] { transition-delay: 0.4s; }
+    .fade-up[data-delay="5"] { transition-delay: 0.5s; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .personas-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 72px 0; }
+
+      .nav-links { display: none; }
+
+      .container { padding: 0 20px; }
+      .container--narrow { padding: 0 20px; }
+
+      .nav-inner { padding: 0 20px; }
+
+      .hero { padding: 100px 20px 60px; }
+
+      .personas-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 32px;
+        text-align: center;
+      }
+
+      .footer-nav {
+        justify-content: center;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .phone-frame {
+        width: 260px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-h1 {
+        font-size: 38px;
+        letter-spacing: -1px;
+      }
+
+      .section-h2 {
+        font-size: 28px;
+      }
+
+      .cta-email-input {
+        width: 100%;
+      }
+
+      .cta-form {
+        flex-direction: column;
+        width: 100%;
+        padding: 0 20px;
+      }
+
+      .btn-cta-white {
+        width: 100%;
+      }
+    }
+
+    /* ============================================================
+       DECORATIVE DIVIDER
+    ============================================================ */
+    .section-divider {
+      text-align: center;
+      color: var(--text-subtle);
+      font-size: 20px;
+      letter-spacing: 8px;
+      padding: 8px 0;
+      opacity: 0.4;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <span class="nav-logo-octopus">🐙</span>
+        Octavian
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#how-it-works" class="nav-link">How it Works</a>
+        <a href="#early-access" class="nav-link">Pricing</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="#early-access" class="btn btn-primary btn-sm">Get Early Access</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        Built by founders, for founders
+      </div>
+
+      <h1 class="hero-h1 word-fade" id="heroHeadline">
+        Your unfair advantage.<br />
+        <em>In your pocket.</em>
+      </h1>
+
+      <p class="hero-subtitle" style="opacity:0; animation: fadeInUp 0.6s ease forwards 0.8s;">
+        An AI copilot that knows your business, your stack, and your style.
+        Always on WhatsApp. Always sharp.
+      </p>
+
+      <div class="hero-cta-group" style="opacity:0; animation: fadeInUp 0.6s ease forwards 1s;">
+        <a href="#early-access" class="btn btn-primary btn-lg">Get Early Access</a>
+      </div>
+
+      <p class="hero-social-proof" style="opacity:0; animation: fadeInUp 0.6s ease forwards 1.2s;">
+        No dashboard. No new app. Just WhatsApp.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PHONE MOCKUP
+  ============================================================ -->
+  <div class="mockup-section">
+    <div class="phone-wrapper fade-up">
+      <div class="phone-frame">
+        <!-- Notch -->
+        <div class="phone-notch">
+          <div class="phone-notch-bar"></div>
+        </div>
+
+        <!-- WhatsApp Chat -->
+        <div class="wa-chat">
+          <div class="wa-chat-header">
+            <div class="wa-avatar-circle">O</div>
+            <div class="wa-contact-info">
+              <div class="wa-contact-name">Octavian</div>
+              <div class="wa-contact-status">● online</div>
+            </div>
+          </div>
+
+          <div class="wa-chat-msgs">
+
+            <!-- User msg 1 -->
+            <div class="wa-bubble wa-bubble-user">
+              What's my runway looking like?
+              <div class="wa-bubble-meta">9:04 AM ✓✓</div>
+            </div>
+
+            <!-- Bot msg 1 -->
+            <div class="wa-bubble wa-bubble-bot">
+              <div class="wa-bot-name">Octavian</div>
+              Based on your last 3 months: <strong>14.2 months</strong> at current burn. But your AWS costs jumped 23% since January. Want me to dig into that?
+              <div class="wa-bubble-meta">9:04 AM</div>
+            </div>
+
+            <!-- User msg 2 -->
+            <div class="wa-bubble wa-bubble-user">
+              Yeah, break it down
+              <div class="wa-bubble-meta">9:05 AM ✓✓</div>
+            </div>
+
+            <!-- Typing indicator -->
+            <div class="wa-bubble wa-bubble-bot" style="padding: 12px 14px;">
+              <div class="wa-typing-indicator">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Input -->
+          <div class="wa-input-row">
+            <div class="wa-input-box">Message</div>
+            <div class="wa-send-btn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FAF8F5" stroke-width="2.5">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22,2 15,22 11,13 2,9"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Home bar -->
+        <div class="phone-home-bar">
+          <div class="phone-home-bar-line"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       "BUILT FOR PEOPLE WHO BUILD" — PERSONAS
+  ============================================================ -->
+  <section class="personas-section" id="how-it-works">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <div class="section-label fade-up">Who it's for</div>
+        <h2 class="section-h2 fade-up" data-delay="1">Built for people who build</h2>
+        <p class="section-subtitle fade-up" data-delay="2">
+          Whether you're solo or scaling, Octavian adapts to how you work.
+        </p>
+      </div>
+
+      <div class="personas-grid">
+
+        <div class="persona-card fade-up" data-delay="1">
+          <span class="persona-icon">🧑‍💻</span>
+          <h3 class="persona-title">Solo founders</h3>
+          <p class="persona-desc">From inbox zero to investor updates. One conversation. No context-switching, no forgotten follow-ups.</p>
+        </div>
+
+        <div class="persona-card fade-up" data-delay="2">
+          <span class="persona-icon">🚀</span>
+          <h3 class="persona-title">Startup teams</h3>
+          <p class="persona-desc">Context that compounds. Every meeting, decision, and metric. Remembered. Surfaced exactly when you need it.</p>
+        </div>
+
+        <div class="persona-card fade-up" data-delay="3">
+          <span class="persona-icon">⚙️</span>
+          <h3 class="persona-title">Technical leaders</h3>
+          <p class="persona-desc">GitHub, Slack, Calendar, Drive. Connected. Not just integrated — synthesized into decisions you can act on.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURES — 3x2 GRID
+  ============================================================ -->
+  <section id="features" style="padding: 100px 0;">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label fade-up">What it does</div>
+        <h2 class="section-h2 fade-up" data-delay="1">Everything you need<br />to move faster</h2>
+        <p class="section-subtitle fade-up" data-delay="2">
+          Six capabilities. One conversation thread.
+        </p>
+      </div>
+
+      <div class="features-grid">
+
+        <div class="feature-card fade-up" data-delay="1">
+          <span class="feature-emoji">🧠</span>
+          <div class="feature-title">Memory that compounds</div>
+          <p class="feature-desc">Every conversation builds on the last. Context that grows with your business — not a blank slate every session.</p>
+        </div>
+
+        <div class="feature-card fade-up" data-delay="2">
+          <span class="feature-emoji">⚡</span>
+          <div class="feature-title">WhatsApp native</div>
+          <p class="feature-desc">No new app. No dashboard. Just message like you'd message a cofounder. It lives where you already live.</p>
+        </div>
+
+        <div class="feature-card fade-up" data-delay="3">
+          <span class="feature-emoji">🔒</span>
+          <div class="feature-title">Your data, your rules</div>
+          <p class="feature-desc">Self-hosted option. End-to-end control. We never train on your data. Your business stays your business.</p>
+        </div>
+
+        <div class="feature-card fade-up" data-delay="1">
+          <span class="feature-emoji">🔌</span>
+          <div class="feature-title">Connected to your stack</div>
+          <p class="feature-desc">Gmail, Calendar, Slack, GitHub, Drive, Notion. All through conversation — no switching, no dashboards.</p>
+        </div>
+
+        <div class="feature-card fade-up" data-delay="2">
+          <span class="feature-emoji">🎯</span>
+          <div class="feature-title">Opinionated, not obedient</div>
+          <p class="feature-desc">Challenges bad ideas. Surfaces what you missed. Pushes back when it matters. Not a yes-bot.</p>
+        </div>
+
+        <div class="feature-card fade-up" data-delay="3">
+          <span class="feature-emoji">🌙</span>
+          <div class="feature-title">Always on</div>
+          <p class="feature-desc">5 AM workout reminder. 11 PM market research. Morning brief ready when you wake up. Your copilot doesn't sleep.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIAL
+  ============================================================ -->
+  <section class="testimonial-section">
+    <div class="container">
+      <div class="testimonial-inner fade-up">
+        <blockquote class="testimonial-quote">
+          "I stopped using 4 different tools the first week. Octavian just… handles it."
+        </blockquote>
+        <div class="testimonial-attribution">
+          <div class="testimonial-dash"></div>
+          <span class="testimonial-name">Early access founder</span>
+          <div class="testimonial-dash"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       INTEGRATIONS
+  ============================================================ -->
+  <section style="padding: 100px 0;" id="integrations">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <div class="section-label fade-up">Works with</div>
+        <h2 class="section-h2 fade-up" data-delay="1">Your whole stack.<br /><em>Already connected.</em></h2>
+        <p class="section-subtitle fade-up" data-delay="2">
+          No migration. No disruption. Plug in and go.
+        </p>
+      </div>
+
+      <div class="integrations-row fade-up" data-delay="2">
+        <div class="integration-pill">
+          <span class="integration-pill-icon">💬</span> WhatsApp
+        </div>
+        <div class="integration-pill">
+          <span class="integration-pill-icon">#</span> Slack
+        </div>
+        <div class="integration-pill">
+          <span class="integration-pill-icon">✉️</span> Gmail
+        </div>
+        <div class="integration-pill">
+          <span class="integration-pill-icon">📅</span> Google Calendar
+        </div>
+        <div class="integration-pill">
+          <span class="integration-pill-icon">🐙</span> GitHub
+        </div>
+        <div class="integration-pill">
+          <span class="integration-pill-icon">📋</span> Notion
+        </div>
+        <div class="integration-pill">
+          <span class="integration-pill-icon">📁</span> Google Drive
+        </div>
+        <div class="integration-pill">
+          <span class="integration-pill-icon">✈️</span> Telegram
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER CTA
+  ============================================================ -->
+  <section class="footer-cta-section" id="early-access">
+    <div class="container--narrow">
+      <div class="section-label fade-up">Early Access</div>
+      <h2 class="footer-cta-h2 fade-up" data-delay="1">Stop managing tools.<br />Start leading.</h2>
+      <p class="footer-cta-subtitle fade-up" data-delay="2">
+        Join the waitlist. First 100 get lifetime access.
+      </p>
+      <form class="cta-form fade-up" data-delay="3" id="ctaForm">
+        <input
+          type="email"
+          class="cta-email-input"
+          placeholder="your@email.com"
+          required
+          id="ctaEmail"
+        />
+        <button type="submit" class="btn-cta-white">Get Early Access</button>
+      </form>
+      <p class="cta-note fade-up" data-delay="4">WhatsApp setup in under 5 minutes. No credit card required.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <!-- Left: logo + tagline -->
+        <div>
+          <div class="footer-logo">
+            <span>🐙</span> Octavian
+          </div>
+          <p class="footer-tagline">From builders, for builders.</p>
+        </div>
+
+        <!-- Center: nav links -->
+        <nav class="footer-nav">
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How it Works</a>
+          <a href="#early-access">Pricing</a>
+          <a href="mailto:hello@octavian.ai">Contact</a>
+        </nav>
+
+        <!-- Right: social + theme -->
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div class="footer-social">
+            <!-- X / Twitter -->
+            <a href="#" class="footer-social-link" aria-label="X (Twitter)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.845L1.254 2.25H8.08l4.263 5.632L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
+              </svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#" class="footer-social-link" aria-label="LinkedIn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Theme pills -->
+          <div class="theme-pills">
+            <button class="theme-pill" id="lightPill" data-theme="light" onclick="setTheme('light')">Light</button>
+            <button class="theme-pill" id="darkPill" data-theme="dark" onclick="setTheme('dark')">Dark</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Octavian.ai. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    // ── THEME ──────────────────────────────────────────────────
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('octavian-theme', theme);
+      updateThemePills(theme);
+    }
+
+    function updateThemePills(theme) {
+      document.querySelectorAll('.theme-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.theme === theme);
+      });
+    }
+
+    // Init from localStorage or system preference
+    (function() {
+      const saved = localStorage.getItem('octavian-theme');
+      if (saved) {
+        document.documentElement.setAttribute('data-theme', saved);
+        updateThemePills(saved);
+      } else {
+        const sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', sys);
+        updateThemePills(sys);
+      }
+    })();
+
+    // Nav toggle button
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // ── NAV SCROLL ─────────────────────────────────────────────
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ── HERO WORD FADE-IN ──────────────────────────────────────
+    function initWordFade() {
+      const el = document.getElementById('heroHeadline');
+      if (!el) return;
+
+      // Get the text with HTML preserved — we'll handle <br> and <em>
+      const rawHTML = el.innerHTML;
+      // Split on words but preserve em tags and br tags
+      // Process each text node and wrap words
+      function wrapWordsInNode(node, index) {
+        if (node.nodeType === 3) { // text node
+          const words = node.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          words.forEach(word => {
+            if (/\s+/.test(word)) {
+              frag.appendChild(document.createTextNode(word));
+            } else if (word) {
+              const span = document.createElement('span');
+              span.className = 'word';
+              span.textContent = word;
+              span.style.animationDelay = (0.3 + index[0] * 0.08) + 's';
+              index[0]++;
+              frag.appendChild(span);
+            }
+          });
+          return frag;
+        }
+        return null;
+      }
+
+      const wordIndex = [0];
+
+      function processNode(parent) {
+        const children = Array.from(parent.childNodes);
+        children.forEach(child => {
+          if (child.nodeType === 3 && child.textContent.trim()) {
+            const frag = wrapWordsInNode(child, wordIndex);
+            parent.replaceChild(frag, child);
+          } else if (child.nodeType === 1 && child.tagName !== 'BR') {
+            processNode(child);
+          }
+        });
+      }
+
+      processNode(el);
+    }
+
+    initWordFade();
+
+    // ── INTERSECTION OBSERVER — fade-up ───────────────────────
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+    // ── CTA FORM ───────────────────────────────────────────────
+    document.getElementById('ctaForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('ctaEmail').value;
+      const btn = this.querySelector('button[type="submit"]');
+      btn.textContent = '✓ You\'re on the list!';
+      btn.style.background = '#4A6A59';
+      btn.disabled = true;
+      // In production: POST to your API
+      console.log('Waitlist signup:', email);
+    });
+  </script>
+
+</body>
+</html>

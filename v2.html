@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Octavian.ai - Stop managing tools. Start leading.</title>
+  <meta name="description" content="Octavian connects your meetings, CRM, Slack, and files, then delivers what matters right where you already work. On WhatsApp." />
+  <meta property="og:title" content="Octavian.ai - Your unfair advantage." />
+  <meta property="og:description" content="AI Copilot for tech founders and CEOs. Lives on WhatsApp." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAV
+  ============================================================ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 2L24 7.5V20.5L14 26L4 20.5V7.5L14 2Z" stroke="var(--accent)" stroke-width="2" fill="none"/>
+          <path d="M14 8L19 10.75V16.25L14 19L9 16.25V10.75L14 8Z" fill="var(--accent)" opacity="0.8"/>
+        </svg>
+        <span class="nav-logo-text">Octavian</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#how-it-works" class="nav-link">How it Works</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#integrations" class="nav-link">Integrations</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="#early-access" class="btn btn-primary btn-sm">Get Early Access</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-badge fade-in" style="--delay: 0s">
+        <span class="badge-dot"></span>
+        Built by founders who were tired of dashboards.
+      </div>
+
+      <h1 class="hero-headline fade-in" style="--delay: 0.1s">
+        Stop managing tools.<br />Start leading.
+      </h1>
+
+      <p class="hero-subtext fade-in" style="--delay: 0.2s">
+        Octavian connects your meetings, CRM, Slack, and files,<br class="desktop-only" />
+        then delivers what matters right where you already work.<br class="desktop-only" />
+        On WhatsApp.
+      </p>
+
+      <div class="hero-cta fade-in" style="--delay: 0.3s">
+        <a href="#early-access" class="btn btn-primary btn-lg">Get Early Access</a>
+        <span class="hero-cta-note">No dashboard. No new tab. Just WhatsApp.</span>
+      </div>
+    </div>
+    <div class="hero-gradient-bottom"></div>
+  </section>
+
+  <!-- ============================================================
+       PRODUCT UI (3D PERSPECTIVE)
+  ============================================================ -->
+  <section class="product-ui-section">
+    <div class="product-ui-wrapper">
+      <div class="product-ui-frame" id="productFrame">
+
+        <!-- WhatsApp Mockup -->
+        <div class="whatsapp-mockup">
+          <!-- Phone header -->
+          <div class="wa-header">
+            <div class="wa-header-left">
+              <div class="wa-back-btn">
+                <svg width="10" height="18" viewBox="0 0 10 18" fill="none">
+                  <path d="M9 1L1 9L9 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="wa-avatar">
+                <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+                  <path d="M14 2L24 7.5V20.5L14 26L4 20.5V7.5L14 2Z" stroke="#00D4AA" stroke-width="1.5" fill="none"/>
+                  <path d="M14 8L19 10.75V16.25L14 19L9 16.25V10.75L14 8Z" fill="#00D4AA"/>
+                </svg>
+              </div>
+              <div class="wa-contact-info">
+                <div class="wa-contact-name">Octavian</div>
+                <div class="wa-contact-status">online</div>
+              </div>
+            </div>
+            <div class="wa-header-right">
+              <div class="wa-header-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l1.27-.85a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div class="wa-header-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chat messages -->
+          <div class="wa-messages">
+            <div class="wa-date-divider">Today</div>
+
+            <!-- User message -->
+            <div class="wa-msg wa-msg-out">
+              <div class="wa-bubble wa-bubble-out">
+                <span>Octavian, what's my most important thing this week?</span>
+                <div class="wa-meta">
+                  <span class="wa-time">9:04 AM</span>
+                  <span class="wa-ticks wa-ticks-read">
+                    <svg width="16" height="11" viewBox="0 0 16 11" fill="none">
+                      <path d="M1 6L4 9L10 1" stroke="#53BDEB" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M6 6L9 9L15 1" stroke="#53BDEB" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bot typing indicator -->
+            <div class="wa-msg wa-msg-in">
+              <div class="wa-bubble wa-bubble-in wa-typing" id="typingBubble">
+                <span class="wa-typing-dot"></span>
+                <span class="wa-typing-dot"></span>
+                <span class="wa-typing-dot"></span>
+              </div>
+            </div>
+
+            <!-- Bot response -->
+            <div class="wa-msg wa-msg-in hidden" id="botResponse1">
+              <div class="wa-bubble wa-bubble-in">
+                <span>
+                  <strong>Your top 3 this week:</strong><br /><br />
+                  1. Close Techstars deal -- Rami is waiting on your term sheet (Slack, Monday)<br />
+                  2. Board deck due Friday -- 3 slides still missing Q4 actuals<br />
+                  3. Engineering standup flagged infra cost spike (+34%) -- needs your call
+                </span>
+                <div class="wa-meta">
+                  <span class="wa-time">9:04 AM</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- User follow-up -->
+            <div class="wa-msg wa-msg-out hidden" id="userMsg2">
+              <div class="wa-bubble wa-bubble-out">
+                <span>What did Rami say exactly?</span>
+                <div class="wa-meta">
+                  <span class="wa-time">9:05 AM</span>
+                  <span class="wa-ticks wa-ticks-read">
+                    <svg width="16" height="11" viewBox="0 0 16 11" fill="none">
+                      <path d="M1 6L4 9L10 1" stroke="#53BDEB" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M6 6L9 9L15 1" stroke="#53BDEB" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bot response 2 -->
+            <div class="wa-msg wa-msg-in hidden" id="botResponse2">
+              <div class="wa-bubble wa-bubble-in">
+                <span>
+                  From Slack (#deals, Monday 11:32 PM):<br /><br />
+                  <em>"Hey -- term sheet from our end is ready. Waiting on your version before we loop in legal. Happy to jump on a call tmrw if easier."</em><br /><br />
+                  Want me to draft a reply?
+                </span>
+                <div class="wa-meta">
+                  <span class="wa-time">9:05 AM</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- User accepts -->
+            <div class="wa-msg wa-msg-out hidden" id="userMsg3">
+              <div class="wa-bubble wa-bubble-out">
+                <span>Yes, draft something warm but firm on timeline.</span>
+                <div class="wa-meta">
+                  <span class="wa-time">9:05 AM</span>
+                  <span class="wa-ticks wa-ticks-read">
+                    <svg width="16" height="11" viewBox="0 0 16 11" fill="none">
+                      <path d="M1 6L4 9L10 1" stroke="#53BDEB" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M6 6L9 9L15 1" stroke="#53BDEB" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bot final -->
+            <div class="wa-msg wa-msg-in hidden" id="botResponse3">
+              <div class="wa-bubble wa-bubble-in">
+                <span>
+                  <strong>Draft:</strong><br />
+                  "Hey Rami -- appreciate your patience. Our version will be with you by Wednesday EOD. Let's lock in a call Thursday to align before legal gets involved. Does 3pm work?"<br /><br />
+                  <span class="wa-pill">Send to Slack</span> &nbsp;<span class="wa-pill">Edit</span>
+                </span>
+                <div class="wa-meta">
+                  <span class="wa-time">9:05 AM</span>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /wa-messages -->
+
+          <!-- Input bar -->
+          <div class="wa-input-bar">
+            <div class="wa-input-emoji">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
+              </svg>
+            </div>
+            <div class="wa-input-field">
+              <span>Message</span>
+            </div>
+            <div class="wa-input-attach">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+              </svg>
+            </div>
+            <div class="wa-input-mic">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <!-- /WhatsApp Mockup -->
+
+      </div><!-- /product-ui-frame -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WHAT OCTAVIAN DOES  (3-card grid, "A new era" equivalent)
+  ============================================================ -->
+  <section class="section what-section" id="how-it-works">
+    <div class="container">
+      <div class="section-label fade-up">Intelligence</div>
+      <h2 class="section-title fade-up">What Octavian does</h2>
+      <p class="section-subtitle fade-up">Three layers of awareness, delivered as one clear answer.</p>
+
+      <div class="cards-grid-3 mt-16">
+
+        <div class="card fade-up" style="--card-delay: 0s">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/>
+            </svg>
+          </div>
+          <div class="card-mono-label">Meetings + Docs</div>
+          <h3 class="card-title">What you need to know</h3>
+          <p class="card-desc">Every meeting transcript, doc, and note -- surfaced the moment it matters. Never walk into a call cold again.</p>
+        </div>
+
+        <div class="card fade-up" style="--card-delay: 0.1s">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="card-mono-label">CRM + Email</div>
+          <h3 class="card-title">Who is waiting on you</h3>
+          <p class="card-desc">Stalled deals, unanswered pings, and follow-ups you forgot -- ranked by urgency, not inbox order.</p>
+        </div>
+
+        <div class="card fade-up" style="--card-delay: 0.2s">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <div class="card-mono-label">Calendar + Priorities</div>
+          <h3 class="card-title">Where your time should go</h3>
+          <p class="card-desc">Smart daily briefs that match your schedule to your strategic goals. Not just what is next -- what actually matters.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURES  (Typa card grid style)
+  ============================================================ -->
+  <section class="section features-section" id="features">
+    <div class="container">
+      <div class="section-label fade-up">Built different</div>
+      <h2 class="section-title fade-up">The system that works for you</h2>
+
+      <div class="features-grid mt-16">
+
+        <!-- Card 1: WhatsApp Native -->
+        <div class="feature-card fade-up" style="--card-delay: 0s">
+          <div class="feature-card-mono">WhatsApp Native</div>
+          <h3 class="feature-card-title">Your copilot lives where you live</h3>
+          <p class="feature-card-desc">No new app. No new login. No new tab to forget. Octavian is already in your pocket, in the thread you already check 40 times a day.</p>
+          <div class="feature-card-illustration">
+            <div class="wa-mini-ui">
+              <div class="wa-mini-msg wa-mini-out">What's the status on Series A?</div>
+              <div class="wa-mini-msg wa-mini-in">3 investors replied. YC follow-up due Friday. Sequoia intro pending from Alex.</div>
+              <div class="wa-mini-msg wa-mini-out">Set a reminder for Alex intro tomorrow.</div>
+              <div class="wa-mini-msg wa-mini-in wa-mini-last">Done. Reminder set for 9 AM. Alex's last email attached.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Cross-Tool Intelligence -->
+        <div class="feature-card fade-up" style="--card-delay: 0.1s">
+          <div class="feature-card-mono">Cross-Tool Intelligence</div>
+          <h3 class="feature-card-title">One brain. Every source.</h3>
+          <p class="feature-card-desc">Slack threads, HubSpot deals, meeting notes, Google Drive docs -- Octavian connects everything and thinks across all of it simultaneously.</p>
+          <div class="feature-card-illustration">
+            <div class="integration-nodes">
+              <div class="inode inode-center">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+                  <path d="M14 2L24 7.5V20.5L14 26L4 20.5V7.5L14 2Z" stroke="#00D4AA" stroke-width="1.5" fill="none"/>
+                  <path d="M14 8L19 10.75V16.25L14 19L9 16.25V10.75L14 8Z" fill="#00D4AA"/>
+                </svg>
+              </div>
+              <div class="inode inode-top">Slack</div>
+              <div class="inode inode-tright">HubSpot</div>
+              <div class="inode inode-right">Gmail</div>
+              <div class="inode inode-bright">Drive</div>
+              <div class="inode inode-bottom">Notion</div>
+              <div class="inode inode-bleft">Teams</div>
+              <div class="inode inode-left">Granola</div>
+              <div class="inode inode-tleft">Salesforce</div>
+              <svg class="inode-lines" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="100" y1="100" x2="100" y2="20" stroke="#00D4AA" stroke-width="0.8" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+                <line x1="100" y1="100" x2="165" y2="35" stroke="#00D4AA" stroke-width="0.8" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+                <line x1="100" y1="100" x2="180" y2="100" stroke="#00D4AA" stroke-width="0.8" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+                <line x1="100" y1="100" x2="165" y2="165" stroke="#00D4AA" stroke-width="0.8" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+                <line x1="100" y1="100" x2="100" y2="180" stroke="#00D4AA" stroke-width="0.8" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+                <line x1="100" y1="100" x2="35" y2="165" stroke="#00D4AA" stroke-width="0.8" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+                <line x1="100" y1="100" x2="20" y2="100" stroke="#00D4AA" stroke-width="0.8" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+                <line x1="100" y1="100" x2="35" y2="35" stroke="#00D4AA" stroke-width="0.8" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Always On (full width) -->
+        <div class="feature-card feature-card-full fade-up" style="--card-delay: 0.2s">
+          <div class="feature-card-content">
+            <div class="feature-card-mono">Always On</div>
+            <h3 class="feature-card-title">Processing while you sleep</h3>
+            <p class="feature-card-desc">Octavian works at 2am so you do not have to. When you wake up, your most important briefing is already waiting -- context assembled, priorities ranked, drafts ready.</p>
+          </div>
+          <div class="feature-card-timeline">
+            <div class="timeline-item">
+              <div class="timeline-time">11:47 PM</div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-event">Board deck changes synced from Drive</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-time">1:14 AM</div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-event">New deal stage update in HubSpot -- Arjun moved to Proposal</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-time">3:08 AM</div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-event">Slack thread escalated -- engineering flagged production issue</div>
+            </div>
+            <div class="timeline-item timeline-item-morning">
+              <div class="timeline-time">6:00 AM</div>
+              <div class="timeline-dot timeline-dot-active"></div>
+              <div class="timeline-event"><strong>Morning brief ready.</strong> 3 actions, 1 urgent.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       INTEGRATIONS
+  ============================================================ -->
+  <section class="section integrations-section" id="integrations">
+    <div class="container">
+      <div class="section-label fade-up">Plug in</div>
+      <h2 class="section-title fade-up">Works with your stack</h2>
+      <p class="section-subtitle fade-up">Connects to the tools your team already uses -- no migration, no disruption.</p>
+
+      <div class="integrations-grid fade-up">
+
+        <div class="integration-item">
+          <div class="integration-icon slack-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M14.5 10a1.5 1.5 0 0 1-1.5-1.5v-5a1.5 1.5 0 0 1 3 0v5a1.5 1.5 0 0 1-1.5 1.5z" fill="#E01E5A"/>
+              <path d="M20.5 10H19V8.5a1.5 1.5 0 0 1 3 0 1.5 1.5 0 0 1-1.5 1.5z" fill="#E01E5A"/>
+              <path d="M9.5 14a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-3 0v-5A1.5 1.5 0 0 1 9.5 14z" fill="#2EB67D"/>
+              <path d="M3.5 14H5v1.5a1.5 1.5 0 0 1-3 0A1.5 1.5 0 0 1 3.5 14z" fill="#2EB67D"/>
+              <path d="M10 9.5A1.5 1.5 0 0 1 8.5 11h-5a1.5 1.5 0 0 1 0-3h5A1.5 1.5 0 0 1 10 9.5z" fill="#ECB22E"/>
+              <path d="M10 3.5V5H8.5a1.5 1.5 0 0 1 0-3 1.5 1.5 0 0 1 1.5 1.5z" fill="#ECB22E"/>
+              <path d="M14 14.5a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 1 0 3h-5a1.5 1.5 0 0 1-1.5-1.5z" fill="#36C5F0"/>
+              <path d="M14 20.5V19h1.5a1.5 1.5 0 0 1 0 3 1.5 1.5 0 0 1-1.5-1.5z" fill="#36C5F0"/>
+            </svg>
+          </div>
+          <span>Slack</span>
+        </div>
+
+        <div class="integration-item">
+          <div class="integration-icon hubspot-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <circle cx="17" cy="7" r="2.5" fill="#FF7A59"/>
+              <circle cx="7" cy="12" r="2.5" fill="#FF7A59"/>
+              <circle cx="17" cy="17" r="2.5" fill="#FF7A59"/>
+              <line x1="9.2" y1="10.9" x2="15" y2="8.1" stroke="#FF7A59" stroke-width="1.5"/>
+              <line x1="9.2" y1="13.1" x2="15" y2="15.9" stroke="#FF7A59" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span>HubSpot</span>
+        </div>
+
+        <div class="integration-item">
+          <div class="integration-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="#00A4E0"/>
+              <path d="M7 15l3-8 2 5 2-3 2 6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span>Salesforce</span>
+        </div>
+
+        <div class="integration-item">
+          <div class="integration-icon gmail-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" fill="#fff" stroke="#ddd" stroke-width="0.5"/>
+              <polyline points="22,6 12,13 2,6" stroke="#EA4335" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <span>Gmail</span>
+        </div>
+
+        <div class="integration-item">
+          <div class="integration-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" fill="#1E2A3B" stroke="#2D5A8E" stroke-width="1"/>
+              <path d="M8 10l4-4 4 4M8 14l4 4 4-4" stroke="#4A9EFF" stroke-width="1.5" stroke-linecap="round"/>
+              <text x="12" y="13" text-anchor="middle" fill="#4A9EFF" font-size="6" font-weight="bold" font-family="monospace">G</text>
+            </svg>
+          </div>
+          <span>Granola</span>
+        </div>
+
+        <div class="integration-item">
+          <div class="integration-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="3" width="20" height="14" rx="2" fill="#6264A7"/>
+              <path d="M8 21h8M12 17v4" stroke="#6264A7" stroke-width="2"/>
+              <path d="M9 8h6M9 11h4" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span>Teams</span>
+        </div>
+
+        <div class="integration-item">
+          <div class="integration-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" fill="#1FA4DB"/>
+              <path d="M8 11L12 7l4 4M12 7v10" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span>Drive</span>
+        </div>
+
+        <div class="integration-item">
+          <div class="integration-icon notion-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="3" fill="#fff"/>
+              <path d="M7 7h4l6 8V9h-2V7h-4" fill="#1a1a1a"/>
+              <rect x="7" y="7" width="2" height="10" fill="#1a1a1a"/>
+            </svg>
+          </div>
+          <span>Notion</span>
+        </div>
+
+      </div>
+
+      <p class="integrations-note fade-up">More coming. Request an integration from WhatsApp.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIAL
+  ============================================================ -->
+  <section class="section testimonial-section">
+    <div class="container">
+      <div class="testimonial-wrap fade-up">
+        <div class="testimonial-stars">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+        </div>
+        <h2 class="testimonial-heading">What our early users say</h2>
+        <blockquote class="testimonial-quote">
+          "It's like having a brilliant co-founder who never sleeps and already read everything."
+        </blockquote>
+        <div class="testimonial-attribution">
+          <div class="testimonial-avatar">
+            <span>AK</span>
+          </div>
+          <div>
+            <div class="testimonial-name">A. K.</div>
+            <div class="testimonial-role">Founder, Series A SaaS, Dubai</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA SECTION (Footer CTA equivalent)
+  ============================================================ -->
+  <section class="section cta-section" id="early-access">
+    <div class="container">
+      <div class="cta-wrap fade-up">
+        <div class="cta-glow"></div>
+        <div class="section-label">Early Access</div>
+        <h2 class="cta-headline">Your tools already have the answers. You just need someone to connect them.</h2>
+        <p class="cta-subtext">Join the founders using Octavian to lead from the front -- not from a dashboard.</p>
+        <form class="cta-form" id="ctaForm">
+          <input type="email" class="cta-email" placeholder="your@email.com" required />
+          <button type="submit" class="btn btn-primary btn-lg">Get Early Access</button>
+        </form>
+        <p class="cta-disclaimer">WhatsApp setup in under 5 minutes. No credit card.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <a href="/" class="nav-logo">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <path d="M14 2L24 7.5V20.5L14 26L4 20.5V7.5L14 2Z" stroke="var(--accent)" stroke-width="2" fill="none"/>
+              <path d="M14 8L19 10.75V16.25L14 19L9 16.25V10.75L14 8Z" fill="var(--accent)" opacity="0.8"/>
+            </svg>
+            <span class="nav-logo-text">Octavian</span>
+          </a>
+          <p class="footer-tagline">From builders, for builders.</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#how-it-works" class="footer-link">How it Works</a>
+          <a href="#features" class="footer-link">Features</a>
+          <a href="#integrations" class="footer-link">Integrations</a>
+          <a href="mailto:hello@octavian.ai" class="footer-link">Contact</a>
+        </div>
+
+        <div class="footer-right">
+          <div class="theme-selector">
+            <button class="theme-btn active" data-theme="dark" id="darkBtn">Dark</button>
+            <button class="theme-btn" data-theme="light" id="lightBtn">Light</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2025 Octavian.ai. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#" class="footer-link-sm">Privacy</a>
+          <a href="#" class="footer-link-sm">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
